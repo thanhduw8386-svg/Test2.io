@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tiêu đề trang dự án -->
+  <title>Dự án - Nền tảng E-commerce Full-stack</title>
+  
+  <!-- Link tới file CSS chung của CV để đồng bộ giao diện -->
+  <link rel="stylesheet" href="duan2.css" />
+  
+  <!-- 
+    Style nội bộ cho trang dự án.
+    Bao gồm style cho một sơ đồ kiến trúc.
+  -->
+  <style>
+    /* Đảm bảo .main chiếm toàn bộ chiều rộng khi không có sidebar */
+    .main {
+      width: 100%;
+      max-width: 900px; /* Giới hạn chiều rộng nội dung */
+    }
+    
+    /* Căn giữa .container khi chỉ có 1 cột .main */
+    .container {
+       display: flex;
+       justify-content: center; /* Căn giữa nội dung chính */
+       padding-top: 20px;
+    }
+
+    .project-links a {
+        margin-right: 15px;
+        font-weight: 600;
+    }
+
+    /* --- Style cho Sơ đồ Kiến trúc --- */
+    .arch-diagram {
+      background-color: var(--body-bg); /* Tương thích dark/light mode */
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 700px;
+    }
+    
+    .dark .arch-diagram {
+      border-color: #333;
+    }
+
+    .arch-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 15px;
+      gap: 15px;
+      flex-wrap: wrap; /* Cho responsive */
+    }
+    
+    .arch-box {
+      background-color: var(--card-bg); /* Tương thích dark/light mode */
+      border: 2px solid #007bff;
+      border-radius: 8px;
+      padding: 15px 20px;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      flex-basis: 200px; /* Chiều rộng cơ sở */
+    }
+
+    .dark .arch-box {
+       border-color: #409eff;
+    }
+    
+    .arch-box.frontend { border-color: #61DAFB; } /* React blue */
+    .arch-box.backend { border-color: #8CC84B; } /* Node green */
+    .arch-box.db { border-color: #4CAF50; } /* Mongo green */
+    .arch-box.auth { border-color: #f44336; } /* Auth red */
+    .arch-box.payment { border-color: #6772E5; } /* Stripe purple */
+
+    .arch-arrow {
+      font-size: 2rem;
+      color: var(--text-color);
+      opacity: 0.7;
+      margin: 0 10px;
+    }
+    
+    .flow-text {
+      width: 100%;
+      text-align: center;
+      font-style: italic;
+      opacity: 0.8;
+      margin: 15px 0;
+      font-weight: 500;
+    }
+    
+  </style>
+</head>
+<body id="top-project"> <!-- Thêm ID để nút "Back to top" hoạt động -->
+
+  <!-- 
+    Navbar 
+    Giữ lại để đồng bộ, đặc biệt là nút Dark Mode.
+  -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <!-- Nút quay lại trang chủ -->
+      <a href="du.html">← Quay lại CV</a>
+      <!-- Giữ lại nút chuyển chế độ để đồng bộ trải nghiệm -->
+      <button id="mode-toggle" class="mode-toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+
+  <!-- 
+    Main layout 
+  -->
+  <main class="container">
+    <div class="main">
+      <!-- Sử dụng .card để đồng bộ style nền và bo góc -->
+      <section id="project-detail" class="card reveal show"> <!-- Thêm class 'show' để hiển thị ngay -->
+        
+        <h2>Dự án: Nền tảng E-commerce (Full-stack)</h2>
+        
+        <!-- Sơ đồ Kiến trúc -->
+        <h4>Sơ đồ kiến trúc (MERN Stack + Services)</h4>
+        <div class="arch-diagram">
+          <div class="flow-text">Người dùng (Trình duyệt)</div>
+          <div class="arch-row">
+            <div class="arch-box frontend">Frontend (React)</div>
+          </div>
+          <div class="flow-text">↓ (REST API Call)</div>
+          <div class="arch-row">
+            <div class="arch-box backend">Backend (Node.js/Express)</div>
+          </div>
+          <div class="flow-text">↓ (Tương tác)</div>
+          <div class="arch-row">
+            <div class="arch-box db">Database (MongoDB)</div>
+            <div class="arch-box auth">Auth (JWT)</div>
+            <div class="arch-box payment">Payment (Stripe API)</div>
+          </div>
+        </div>
+
+        <h3>Mô tả dự án</h3>
+        <p>
+          Đây là một nền tảng thương mại điện tử full-stack, được xây dựng từ đầu,
+          mô phỏng các chức năng cốt lõi của một trang web bán hàng hiện đại.
+          Dự án bao gồm giao diện người dùng (frontend) cho khách hàng,
+          hệ thống quản trị (backend) và API RESTful,
+          cùng với việc tích hợp các dịch vụ của bên thứ ba.
+        </p>
+
+        <h3>Kiến trúc & Công nghệ chi tiết</h3>
+        <ul class="info-list">
+          <li>
+            <b>Frontend (Client):</b>
+            Xây dựng bằng <strong>React</strong>. Sử dụng <strong>React Router</strong>
+            để quản lý điều hướng trang (ví dụ: `/products`, `/cart`, `/checkout`).
+            Quản lý trạng thái toàn cục (global state) của giỏ hàng và thông tin
+            người dùng bằng <strong>Redux Toolkit</strong> (hoặc Context API).
+          </li>
+          <li>
+            <b>Backend (Server):</b>
+            Xây dựng bằng <strong>Node.js</strong> và <strong>Express.js</strong>.
+            Cung cấp một <strong>RESTful API</strong> hoàn chỉnh
+            cho các hoạt động CRUD (Tạo, Đọc, Cập nhật, Xóa)
+            đối với sản phẩm, người dùng và đơn hàng.
+          </li>
+          <li>
+            <b>Cơ sở dữ liệu (Database):</b>
+            Sử dụng <strong>MongoDB</strong> (một cơ sở dữ liệu NoSQL)
+            với <strong>Mongoose</strong> (ODM) để định nghĩa
+            các lược đồ (schema) dữ liệu cho `User`, `Product`, và `Order`.
+          </li>
+          <li>
+            <b>Xác thực (Authentication):</b>
+            Triển khai xác thực dựa trên <strong>JSON Web Tokens (JWT)</strong>.
+            Khi người dùng đăng nhập, máy chủ sẽ tạo một token (JWT)
+            và gửi về client. Client lưu trữ token này
+            (trong `localStorage` hoặc `cookie`) và gửi kèm
+            trong header của mỗi yêu cầu (request) cần được bảo vệ.
+          </li>
+          <li>
+            <b>Thanh toán (Payment):</b>
+            Tích hợp <strong>Stripe API</strong> để xử lý thanh toán thẻ tín dụng an toàn.
+            Thực hiện quy trình tạo "Payment Intents" (ý định thanh toán) trên máy chủ
+            để đảm bảo bảo mật (PCI compliance)
+            mà không cần trực tiếp xử lý thông tin thẻ của khách hàng.
+          </li>
+        </ul>
+
+        <h3>Thách thức & Giải pháp (Kỹ thuật sâu)</h3>
+        <ul class="info-list">
+          <li>
+            <b>Thách thức:</b> Bảo vệ các tuyến đường API (API routes),
+            ví dụ: chỉ admin mới được thêm/xóa sản phẩm,
+            hoặc chỉ người dùng đã đăng nhập mới được xem lịch sử đơn hàng.
+          </li>
+          <li>
+            <b>Giải pháp:</b> Tạo các KEEY,
+            kiểm tra tính hợp lệ của JWT
+            và vai trò (role) của người dùng (ví dụ: `isAdmin`)
+            trước khi cho phép thực thi logic của route.
+          </li>
+          <li>
+            <b>Thách thức:</b> Quản lý trạng thái giỏ hàng
+            (cart state) phức tạp và đồng bộ trên toàn ứng dụng.
+          </li>
+          <li>
+            <b>Giải pháp:</b> Sử dụng <strong>Redux Toolkit</strong>.
+            Tạo các "slices" cho giỏ hàng,
+            cho phép các thành phần (components) khác nhau
+            có thể `dispatch` các hành động (actions)
+            như `addToCart`, `removeFromCart`
+            và `useSelector` để đọc trạng thái giỏ hàng một cách nhất quán.
+          </li>
+        </ul>
+
+        <h3>Các tính năng chính</h3>
+        <ul class="info-list">
+          <li>Trang quản trị (Admin Panel) để quản lý sản phẩm, đơn hàng và người dùng.</li>
+          <li>Chức năng tìm kiếm và phân trang (pagination) sản phẩm.</li>
+          <li>Giỏ hàng (Cart) và quy trình thanh toán (Checkout) nhiều bước.</li>
+          <li>Xác thực người dùng (Đăng ký/Đăng nhập) và quản lý hồ sơ (profile).</li>
+          <li>Xem lịch sử đơn hàng cá nhân.</li>
+        </ul>
+
+        <h3>Liên kết</h3>
+        <div class="project-links">
+            <!-- Thay # bằng link thật của bạn -->
+            <a href="#" class="btn-primary" target="_blank" rel="noopener">Xem Demo trực tiếp</a>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 
+    Footer 
+    Giữ nguyên để đồng bộ với trang index.html.
+  -->
+  <footer class="site-footer">
+    <p>© 2025 Thành Dư — CV Online</p>
+    <a href="#top-project" class="back-to-top">↑</a> 
+  </footer>
+
+  <!-- 
+    Scripts 
+    Chỉ giữ lại script cho Dark Mode. 
+  -->
+  <script>
+    // --- Script cho Dark/Light Mode ---
+    const toggleBtn = document.getElementById('mode-toggle');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (prefersDark) {
+      document.body.classList.add('dark');
+    }
+    toggleBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      toggleBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>

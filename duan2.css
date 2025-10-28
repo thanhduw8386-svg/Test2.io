@@ -1,0 +1,218 @@
+/* File CSS nâng cấp cho các trang dự án
+  Bổ sung animations, hover effects, và tối ưu responsive.
+*/
+
+/* --- Cấu trúc trang dự án --- */
+
+.main {
+  width: 100%;
+  max-width: 900px;
+  /* Thêm animation mờ dần khi tải trang */
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.container {
+   display: flex;
+   justify-content: center;
+   padding-top: 20px;
+   padding-left: 15px; /* Thêm padding cho mobile */
+   padding-right: 15px;
+}
+
+/* --- Links Dự án --- */
+
+.project-links {
+  margin-top: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px; /* Khoảng cách giữa các nút */
+  align-items: center;
+}
+
+.project-links a {
+    margin-right: 0; /* Xóa margin cũ */
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Style cho link phụ (giả định .btn-primary đã có style từ file.css)
+  Thêm style cho link thứ cấp (ví dụ: Xem mã nguồn) 
+*/
+.project-links a:not(.btn-primary) {
+  color: var(--text-color);
+  opacity: 0.9;
+  border-bottom: 2px solid transparent;
+}
+
+.project-links a:not(.btn-primary):hover {
+  opacity: 1;
+  border-bottom-color: var(--primary-color, #007bff); /* Dùng màu chính nếu có */
+  transform: translateY(-2px);
+}
+
+/* --- Sơ đồ Kiến trúc (Nâng cấp) --- */
+
+.arch-diagram {
+  background-color: var(--card-bg); /* Nổi bật hơn so với --body-bg */
+  border: 1px solid var(--border-color, #ddd); /* Dùng biến CSS */
+  border-radius: 12px; /* Bo góc mềm mại hơn */
+  padding: 25px;
+  margin: 25px auto;
+  max-width: 800px;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Thêm đổ bóng tinh tế */
+  transition: all 0.3s ease;
+  overflow: hidden; /* Đảm bảo sơ đồ nằm gọn trong card */
+}
+
+.dark .arch-diagram {
+  border-color: #333;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.arch-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch; /* Giúp các box cao bằng nhau */
+  margin: 20px 0;
+  gap: 20px; /* Tăng khoảng cách */
+  flex-wrap: wrap;
+}
+
+.arch-box {
+  background-color: var(--body-bg); /* Đảo màu nền để nổi bật */
+  border: 2px solid;
+  border-radius: 10px;
+  padding: 20px 25px;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+  min-width: 160px;
+  flex: 1; /* Cho phép các box co giãn đều */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transition mượt */
+}
+
+.dark .arch-box {
+   background-color: #2a2a2a; /* Màu nền tối hơn 1 chút */
+}
+
+/* --- Hiệu ứng Hover cho Box --- */
+.arch-box:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.arch-box span {
+  font-size: 0.85rem; /* Tăng nhẹ cỡ chữ */
+  font-weight: 400;
+  opacity: 0.85;
+  display: block;
+  margin-top: 7px;
+}
+
+/* --- Mũi tên (Nâng cấp) --- */
+.arch-arrow {
+  font-size: 2.5rem;
+  color: var(--text-color);
+  opacity: 0.6;
+  margin: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-basis: 100%;
+  /* Thêm animation pulse cho mũi tên */
+  animation: pulse 2s infinite ease-in-out;
+}
+
+/* Màu sắc cho từng thành phần (Giữ nguyên) */
+.arch-box.source { border-color: #9E9E9E; }
+.arch-box.ingest { border-color: #2196F3; }
+.arch-box.process { border-color: #FF9800; }
+.arch-box.storage { border-color: #4CAF50; }
+.arch-box.serve { border-color: #E91E63; }
+.arch-box.visual { border-color: #61DAFB; }
+
+/* Text mô tả luồng */
+.flow-text {
+  width: 100%;
+  text-align: center;
+  font-style: italic;
+  opacity: 0.8;
+  margin: 15px 0;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* --- Keyframes cho Animations --- */
+
+/* Animation mờ dần cho .main */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation pulse cho mũi tên */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+/* --- Tối ưu Responsive --- */
+@media (max-width: 600px) {
+  .container {
+    padding-top: 10px;
+  }
+  
+  .arch-diagram {
+    padding: 15px;
+  }
+
+  .arch-row {
+    flex-direction: column; /* Xếp chồng các box trên mobile */
+    gap: 15px;
+    margin: 15px 0;
+  }
+  
+  .arch-box {
+    min-width: 100%; /* Chiếm toàn bộ chiều rộng */
+    flex-basis: auto;
+  }
+  
+  .arch-arrow {
+    font-size: 2rem;
+    margin: 10px 0;
+    animation: none; /* Tắt animation trên mobile để tiết kiệm pin */
+  }
+  
+  .project-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .project-links a {
+    text-align: center;
+    padding: 12px; /* Làm cho nút dễ bấm hơn */
+  }
+  
+  .project-links a:not(.btn-primary) {
+     padding: 10px;
+  }
+}
+
